@@ -47,12 +47,13 @@
   }
 
   .topbar-container {
+        width: calc(100% - 48px);
     max-width: 1400px;
     margin: 0 auto;
-    min-height: 52px;
+    min-height: 64px;
     display: flex;
     align-items: center;
-    gap: 18px;
+    gap: 24px;
     border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   }
 
@@ -62,7 +63,7 @@
     gap: 8px;
     color: #4D4D4D;
     font-family: 'Poppins', sans-serif;
-    font-size: 11px;
+    font-size: 16px;
     font-weight: 400;
     line-height: 28px;
     text-decoration: none;
@@ -70,14 +71,20 @@
   }
 
   .topbar svg {
-    width: 15px;
-    height: 15px;
+    width: 24px;
+    height: 24px;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.6;
     stroke-linecap: round;
     stroke-linejoin: round;
     flex-shrink: 0;
+  }
+
+  @media (max-width: 959px) {
+    .topbar {
+      display: none;
+    }
   }
 
   @media (max-width: 768px) {

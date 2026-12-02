@@ -1,81 +1,216 @@
 
 <section class="hero">
-  <div class="hero-content">
-    <p class="eyebrow">WELCOME TO MARYLAND TAVERN</p>
+  <div class="hero-container">
+    <div class="hero-content">
 
-    <h1>Good Times Start Here.</h1>
+      <!-- Main Heading -->
+      <h1>
+        See You At<br />
+        the Tav
+      </h1>
 
-    <p class="description">
-      Great food, refreshing drinks, and memorable moments.
-      There's always something happening at Maryland Tavern.
-    </p>
+      <!-- Caption -->
+      <p class="hero-caption">
+        Your Local
+      </p>
 
-    <a href="/whats-on" class="hero-button">
-      DISCOVER MORE
-    </a>
+      <!-- Features -->
+      <div class="hero-features">
+        <span>Great Food</span>
+        <span>Great Prices</span>
+        <span>Family Friendly</span>
+      </div>
+
+      <!-- CTA -->
+      <a href="/book-now" class="hero-button">
+        Book Now
+      </a>
+
+    </div>
   </div>
 </section>
 
 <style>
   .hero {
-    min-height: 600px;
+  position: relative;
+  width: 100%;
+  height: 997px;
+  min-height: 997px;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 80px 24px;
-    background-color: #183a42;
+    align-items: flex-end;
+
+    padding: 160px 0;
+
     background-image:
-      linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
-      url('/images/hero-bg.jpg');
+      linear-gradient(
+        rgba(0, 0, 0, 0.35),
+        rgba(0, 0, 0, 0.35)
+      ),
+      url('/Home/Maryland-Home-Hero-Background-Image.jpg');
+
     background-size: cover;
     background-position: center;
-    text-align: center;
-    color: #fff;
+    background-repeat: no-repeat;
+  }
+
+  .hero-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
   }
 
   .hero-content {
-    max-width: 750px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .eyebrow {
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
+  /* Main Heading */
+
+  .hero h1 {
+    margin: 0;
+
+    color: #fff;
+    font-family: 'Inlander', Georgia, serif;
+    font-size: 112px;
+    font-weight: 400;
+    line-height: 112px;
+    letter-spacing: -6px;
+    text-transform: capitalize;
   }
 
-  h1 {
-    font-size: clamp(38px, 5vw, 64px);
-    font-weight: 600;
-    line-height: 1.15;
-    margin: 0 0 20px;
+  /* Caption */
+
+  .hero-caption {
+    margin: 8px 0 20px;
+
+    color: #fff;
+    font-family: 'Beautifully Delicious Sans', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 40px;
+    text-transform: uppercase;
   }
 
-  .description {
-    max-width: 600px;
-    margin: 0 auto 30px;
-    font-size: 16px;
-    line-height: 1.8;
+  /* Features */
+
+  .hero-features {
+    display: flex;
+    align-items: center;
+    margin-bottom: 24px;
   }
+
+  .hero-features span {
+    color: #F2F2F2;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 32px;
+    text-transform: uppercase;
+    padding: 0 16px;
+    border-right: 1px solid rgba(242, 242, 242, 0.6);
+  }
+
+  .hero-features span:first-child {
+    padding-left: 0;
+  }
+
+  .hero-features span:last-child {
+    border-right: none;
+  }
+
+  /* Button */
 
   .hero-button {
-    display: inline-block;
-    padding: 12px 28px;
-    background: #82321C;
-    color: #fff;
-    font-size: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 24px;
+
+    background: #FFE8C5;
+    color: #82321C;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
     font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.16px;
+    text-transform: uppercase;
+
     text-decoration: none;
     transition: background 0.2s ease;
   }
 
   .hero-button:hover {
-    background: #642512;
+    background: #f5d6a9;
+  }
+
+  /* Responsive */
+
+  @media (max-width: 1024px) {
+    .hero h1 {
+      font-size: 80px;
+      line-height: 85px;
+    }
+
+    .hero-features span {
+      font-size: 15px;
+    }
   }
 
   @media (max-width: 768px) {
     .hero {
-      min-height: 480px;
+      min-height: 550px;
+      padding: 100px 0 70px;
+      background-position: center;
+    }
+
+    .hero h1 {
+      font-size: 58px;
+      line-height: 62px;
+      letter-spacing: -3px;
+    }
+
+    .hero-caption {
+      font-size: 24px;
+      line-height: 32px;
+    }
+
+    .hero-features {
+      flex-wrap: wrap;
+      row-gap: 8px;
+    }
+
+    .hero-features span {
+      font-size: 12px;
+      line-height: 24px;
+      padding: 0 10px;
+    }
+
+    .hero-features span:first-child {
+      padding-left: 0;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero {
+      min-height: 500px;
+    }
+
+    .hero h1 {
+      font-size: 46px;
+      line-height: 50px;
+      letter-spacing: -2px;
+    }
+
+    .hero-caption {
+      font-size: 20px;
+    }
+
+    .hero-features span {
+      font-size: 10px;
+      padding: 0 7px;
     }
   }
 </style>

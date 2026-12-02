@@ -1,0 +1,230 @@
+
+<section class="highlights">
+
+  <div class="highlights-images">
+    <a class="highlight-image">
+      <img
+        src="/Home/Maryland-Home-Our-Menus.jpg"
+        alt="Maryland Tavern food and menu"
+        loading="lazy"
+      />
+    </a>
+
+    <a class="highlight-image">
+      <img
+        src="/Home/Maryland-Home-Whats-On.jpg"
+        alt="Maryland Tavern entertainment and dining area"
+        loading="lazy"
+      />
+    </a>
+  </div>
+
+  <div class="highlights-container">
+
+    <article class="highlight-card">
+      <div class="highlight-content">
+        <h2>Our Menus</h2>
+        <p>
+          Settle in with your pub favourites. From share plates and pizzas
+          to hearty mains, sides, desserts and a great range of drinks,
+          choose what you feel like and make your visit to Maryland Tavern
+          one to enjoy.
+        </p>
+
+        <a href="/menu" class="learn-more">
+          Learn More
+          <svg viewBox="0 0 24 24">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </a>
+      </div>
+    </article>
+
+    <article class="highlight-card">
+      <div class="highlight-content">
+        <h2>What's On</h2>
+        <p>
+          See what's on at the Tavern. From weekly specials and live
+          entertainment to sporting events and local favourites,
+          there's always a reason to drop in.
+        </p>
+
+        <a href="/whats-on" class="learn-more">
+          Learn More
+          <svg viewBox="0 0 24 24">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+
+<style>
+  .highlights {
+    width: 100%;
+    background: #F6F1EB;
+    padding: 120px 0 120px;
+  }
+
+  .highlights-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  /* Card */
+
+  .highlight-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  /* Image */
+/* Full-width images */
+.highlights-images {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.highlight-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.65 / 1;
+  overflow: hidden;
+}
+
+.highlight-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+
+
+  /* Content */
+/* Content container */
+.highlights-container {
+  width: calc(100% - 48px);
+  max-width: 1400px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+  .highlight-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding:32px 0 0;
+  }
+
+  .highlight-content h2 {
+    margin: 0 0 8px;
+
+    color: #00323D;
+    font-family: 'Inlander', serif;
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 60px;
+    letter-spacing: -4px;
+    text-transform: capitalize;
+  }
+
+  .highlight-content p {
+    margin: 0 0 24px;
+    color: #4D4D4D;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 28px;
+  }
+
+  /* Learn More */
+
+  .learn-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #82321C;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.16px;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    transition: gap 0.2s ease;
+  }
+
+  .learn-more:hover {
+    gap: 12px;
+  }
+
+  .learn-more svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Responsive */
+
+  @media (max-width: 768px) {
+    .highlights {
+      padding: 45px 0 60px;
+    }
+
+    .highlights-container {
+      grid-template-columns: 1fr;
+      gap: 45px;
+    }
+
+    .highlight-content h2 {
+      font-size: 48px;
+      line-height: 52px;
+    }
+  }
+@media (max-width: 768px) {
+  .highlights-images {
+    grid-template-columns: 1fr;
+  }
+
+  .highlights-container {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+}
+  @media (max-width: 480px) {
+    .highlights-container {
+      width: calc(100% - 40px);
+    }
+
+    .highlight-content h2 {
+      font-size: 42px;
+      line-height: 46px;
+    }
+
+    .highlight-content p {
+      font-size: 14px;
+      line-height: 26px;
+    }
+  }
+</style>

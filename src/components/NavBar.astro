@@ -66,8 +66,9 @@
   }
 
 .navbar-container {
+    width: calc(100% - 48px);
   max-width: 1400px;
-  min-height: 100px;
+  min-height: 130px;
   margin: 0 auto;
   display: flex;
   align-items: center;
@@ -188,15 +189,11 @@
     width: 22px;
     height: 2px;
     margin: 5px 0;
-    background: #82321C;
+    background: #000;
     transition: 0.2s ease;
   }
 
   @media (max-width: 1024px) {
-    .navbar-container {
-      padding: 0 24px;
-    }
-
     .nav-content {
       gap: 20px;
     }
@@ -210,7 +207,7 @@
     }
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 959px) {
     .navbar-container {
       min-height: 75px;
     }
@@ -227,7 +224,7 @@
     .nav-content {
       display: none;
       position: absolute;
-      top: 118px;
+      top: 100%;
       left: 0;
       width: 100%;
       padding: 25px 24px 30px;
