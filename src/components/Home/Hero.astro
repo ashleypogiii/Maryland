@@ -1,0 +1,81 @@
+
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">WELCOME TO MARYLAND TAVERN</p>
+
+    <h1>Good Times Start Here.</h1>
+
+    <p class="description">
+      Great food, refreshing drinks, and memorable moments.
+      There's always something happening at Maryland Tavern.
+    </p>
+
+    <a href="/whats-on" class="hero-button">
+      DISCOVER MORE
+    </a>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 24px;
+    background-color: #183a42;
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+      url('/images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    text-align: center;
+    color: #fff;
+  }
+
+  .hero-content {
+    max-width: 750px;
+  }
+
+  .eyebrow {
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 5vw, 64px);
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0 0 20px;
+  }
+
+  .description {
+    max-width: 600px;
+    margin: 0 auto 30px;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .hero-button {
+    display: inline-block;
+    padding: 12px 28px;
+    background: #82321C;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .hero-button:hover {
+    background: #642512;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      min-height: 480px;
+    }
+  }
+</style>
