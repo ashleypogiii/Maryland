@@ -1,0 +1,526 @@
+
+---
+const reviews = [
+  {
+    name: 'Darren Ridley',
+    date: '15 days ago',
+    avatar: 'https://i.pravatar.cc/100?img=12',
+    text: 'First time at Maryland Tavern, went for a meal and the Timberland drag Bingo, the show was great and the food was fantastic!'
+  },
+  {
+    name: 'Gavin Cull',
+    date: '18 days ago',
+    avatar: 'https://i.pravatar.cc/100?img=11',
+    text: 'Great food. Great staff. Always a wonderful experience visiting Maryland Tavern. Highly recommended!'
+  },
+  {
+    name: 'Julie Taverner',
+    date: '19 days ago',
+    avatar: 'https://i.pravatar.cc/100?img=13',
+    text: 'First time visited... had heard excellent reviews so thought my partner and I would give it a go. Extremely impressed with the service and atmosphere!'
+  },
+  {
+    name: 'Leah Mitchell',
+    date: '21 days ago',
+    avatar: 'https://i.pravatar.cc/100?img=14',
+    text: 'Lovely atmosphere, generous meals and welcoming staff. We had a great night and will definitely be back!'
+  },
+  {
+    name: 'Michael Turner',
+    date: '24 days ago',
+    avatar: 'https://i.pravatar.cc/100?img=15',
+    text: 'Excellent value and a really friendly team. The kids loved the play area while we enjoyed a relaxed meal.'
+  },
+  {
+    name: 'Claire Roberts',
+    date: '26 days ago',
+    avatar: 'https://i.pravatar.cc/100?img=16',
+    text: 'Great food, quick service and a fantastic spot to catch up with friends. Highly recommend stopping by!'
+  },
+  {
+    name: 'Emma Collins',
+    date: '28 days ago',
+    avatar: 'https://i.pravatar.cc/100?img=17',
+    text: 'Friendly service and a great atmosphere. The specials were excellent and everyone in our group enjoyed their meal.'
+  },
+  {
+    name: 'Daniel Brooks',
+    date: '30 days ago',
+    avatar: 'https://i.pravatar.cc/100?img=18',
+    text: 'A relaxed place for dinner with plenty of choices on the menu. Staff were helpful and made us feel right at home.'
+  },
+  {
+    name: 'Sophie Bennett',
+    date: '32 days ago',
+    avatar: 'https://i.pravatar.cc/100?img=19',
+    text: 'We had a lovely visit. Tasty food, quick service and a welcoming atmosphere for the whole family.'
+  }
+];
+---
+
+<section class="what-locals-say">
+  <div class="what-locals-container">
+
+    <!-- Section Header -->
+    <div class="section-header">
+      <h2>What The Locals Say</h2>
+      <p>
+        The Maryland Tavern is the best spot in Wallsend! Great prices,
+        awesome specials, and the friendliest staff. Can't recommend it enough!
+      </p>
+    </div>
+
+    <!-- Reviews Carousel -->
+    <div class="reviews-track">
+      {reviews.map((review) => (
+        <article class="review-card">
+          <div class="review-header">
+            <div class="review-avatar-wrap">
+              <img
+                class="review-avatar"
+                src={review.avatar}
+                alt="Reviewer profile"
+                loading="lazy"
+              />
+              <img
+                class="review-google-icon"
+                src="/Home/Maryland-Google-Icon.svg"
+                alt=""
+                aria-hidden="true"
+              />
+            </div>
+
+            <div class="review-user">
+              <h3>{review.name}</h3>
+              <span>{review.date}</span>
+            </div>
+            <span class="verified">✓</span>
+          </div>
+
+          <div class="review-stars" role="img" aria-label="5 out of 5 stars">
+            {Array.from({ length: 5 }, () => (
+              <img src="/Home/Maryland-Star-Icon.svg" alt="" aria-hidden="true" />
+            ))}
+          </div>
+
+          <p>{review.text}</p>
+        </article>
+      ))}
+    </div>
+
+    <!-- Dot Navigation -->
+    <div class="review-dotnav" aria-label="Review navigation">
+      {reviews.map((_, index) => (
+        <button
+          class:list={['review-dot', index === 0 && 'active']}
+          data-index={index}
+          aria-label={`Show review ${index + 1}`}
+          aria-current={index === 0 ? 'true' : undefined}
+        ></button>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* ========================================
+     MAIN SECTION
+  ======================================== */
+
+  .what-locals-say {
+    width: 100%;
+    background: #F6F1EB;
+    padding: 0 0 120px;
+  }
+
+  .what-locals-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  /* ========================================
+     SECTION HEADER
+  ======================================== */
+
+  .section-header {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    text-align: center;
+  }
+
+  .section-header h2 {
+    margin: 0 0 8px;
+    color: #00323D;
+    font-family: 'Inlander', serif;
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 60px;
+    letter-spacing: -4px;
+    text-transform: capitalize;
+  }
+
+  .section-header p {
+    margin: 0;
+    color: #4D4D4D;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 28px;
+  }
+
+  /* ========================================
+     REVIEWS TRACK
+  ======================================== */
+
+  .reviews-track {
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+    width: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .reviews-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ========================================
+     REVIEW CARD
+  ======================================== */
+
+  .review-card {
+    flex: 0 0 calc((100% - 48px) / 3);
+    min-width: 0;
+    padding: 40px;
+    scroll-snap-align: none;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #FFFFFF;
+
+    box-shadow:
+      0 4px 8px -2px rgba(0, 0, 0, 0.10),
+      0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  }
+
+  .review-card:nth-child(3n + 1) {
+    scroll-snap-align: start;
+  }
+
+  /* ========================================
+     REVIEW HEADER
+  ======================================== */
+
+  .review-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .review-avatar-wrap {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+
+  .review-avatar {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .review-google-icon {
+    position: absolute;
+    right: -3px;
+    bottom: -3px;
+    width: 18px;
+    height: 19px;
+  }
+
+  .review-user {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .review-user h3 {
+    margin: 0;
+    color: #000000;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+  }
+
+  .review-user span {
+    color: #666666;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  .verified {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #E5E5E5;
+    color: #555555;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  /* ========================================
+     STAR RATING
+  ======================================== */
+
+  .review-stars {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    margin-bottom: 8px;
+  }
+
+  .review-stars img {
+    display: block;
+    width: 16px;
+    height: 15px;
+  }
+
+  /* ========================================
+     REVIEW TEXT
+  ======================================== */
+
+  .review-card p {
+    margin: 0;
+    color: #4D4D4D;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 24px;
+  }
+
+  /* ========================================
+     DOT NAVIGATION
+  ======================================== */
+
+  .review-dotnav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 28px;
+  }
+
+  .review-dot {
+    display: block;
+    width: 18px;
+    height: 6px;
+    padding: 0;
+    border: none;
+    border-radius: 30px;
+
+    background: rgba(130, 50, 28, 0.20);
+
+    cursor: pointer;
+
+    transition:
+      width 0.3s ease,
+      background 0.3s ease;
+  }
+
+  .review-dot:not(:nth-child(3n + 1)) {
+    display: none;
+  }
+
+  .review-dot.active {
+    width: 30px;
+    border-radius: 30px;
+    background: #82321C;
+  }
+
+  .review-dot:hover {
+    background: #82321C;
+  }
+
+  .review-dot:focus-visible {
+    outline: 2px solid #00323D;
+    outline-offset: 4px;
+  }
+
+  /* ========================================
+     TABLET
+  ======================================== */
+
+  @media (max-width: 960px) {
+    .what-locals-say {
+      padding: 80px 24px;
+    }
+
+    .reviews-track {
+      gap: 20px;
+    }
+
+    .review-card {
+      padding: 28px;
+      flex-basis: calc((100% - 20px) / 2);
+    }
+
+    .review-card:nth-child(n) {
+      scroll-snap-align: none;
+    }
+
+    .review-card:nth-child(2n + 1) {
+      scroll-snap-align: start;
+    }
+
+    .review-dot:nth-child(n) {
+      display: block;
+    }
+
+    .review-dot:nth-child(2n) {
+      display: none;
+    }
+
+    .section-header h2 {
+      font-size: 52px;
+      line-height: 56px;
+    }
+  }
+
+  /* ========================================
+     MOBILE
+  ======================================== */
+
+  @media (max-width: 640px) {
+    .what-locals-say {
+      padding: 60px 20px;
+    }
+
+    .section-header {
+      margin-bottom: 32px;
+    }
+
+    .reviews-track {
+      gap: 20px;
+    }
+
+    .review-card:nth-child(n) {
+      flex: 0 0 100%;
+      padding: 24px;
+      scroll-snap-align: start;
+    }
+
+    .review-dot:nth-child(n) {
+      display: block;
+    }
+
+    .section-header h2 {
+      font-size: 38px;
+      line-height: 42px;
+      letter-spacing: -2px;
+    }
+
+    .section-header p {
+      font-size: 14px;
+      line-height: 24px;
+    }
+  }
+</style>
+
+<script>
+  const track = document.querySelector<HTMLElement>('.reviews-track');
+  const cards = document.querySelectorAll<HTMLElement>('.review-card');
+  const dots = document.querySelectorAll<HTMLButtonElement>('.review-dot');
+
+  if (track && cards.length && dots.length) {
+    function getCardsPerPage() {
+      if (window.matchMedia('(max-width: 640px)').matches) {
+        return 1;
+      }
+
+      if (window.matchMedia('(max-width: 960px)').matches) {
+        return 2;
+      }
+
+      return 3;
+    }
+
+    // Update active dot
+    function updateActiveDot(index: number) {
+      const pageSize = getCardsPerPage();
+      const activeIndex = Math.min(
+        Math.round(index / pageSize) * pageSize,
+        cards.length - 1
+      );
+
+      dots.forEach((dot) => {
+        const isActive = Number(dot.dataset.index) === activeIndex;
+        dot.classList.toggle('active', isActive);
+
+        if (isActive) {
+          dot.setAttribute('aria-current', 'true');
+        } else {
+          dot.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    // Click dot to navigate to review
+    dots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const cardIndex = Number(dot.dataset.index);
+        const card = cards[cardIndex];
+
+        if (card) {
+          const trackBounds = track.getBoundingClientRect();
+          const cardBounds = card.getBoundingClientRect();
+          const targetScrollLeft =
+            track.scrollLeft +
+            cardBounds.left -
+            trackBounds.left;
+          const maxScrollLeft = track.scrollWidth - track.clientWidth;
+
+          track.scrollTo({
+            left: Math.max(0, Math.min(targetScrollLeft, maxScrollLeft)),
+            behavior: 'smooth'
+          });
+        }
+
+        updateActiveDot(cardIndex);
+      });
+    });
+
+    // Keep the active dot in sync with the first visible card.
+    track.addEventListener('scroll', () => {
+      const trackLeft = track.getBoundingClientRect().left;
+      let closestIndex = 0;
+      let closestDistance = Number.POSITIVE_INFINITY;
+
+      cards.forEach((card, index) => {
+        const distance = Math.abs(card.getBoundingClientRect().left - trackLeft);
+
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestIndex = index;
+        }
+      });
+
+      updateActiveDot(closestIndex);
+    }, { passive: true });
+  }
+</script>

@@ -1,0 +1,407 @@
+
+<section class="experience">
+  <div class="experience-container">
+
+    <!-- Section Heading -->
+    <div class="experience-header">
+      <h2>Watch the Experience</h2>
+      <p>
+        A collection of videos capturing the atmosphere, venue, and moments
+        that define Maryland Tavern.
+      </p>
+    </div>
+
+    <!-- Video Carousel -->
+    <div class="experience-carousel" data-carousel>
+
+      <div class="experience-track" data-track>
+
+        <!-- Video 1 -->
+        <article class="video-card">
+          <a href="#" class="video-thumbnail" aria-label="Play venue experience video">
+            <img
+              src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1000&auto=format&fit=crop"
+              alt="Restaurant interior"
+              loading="lazy"
+            />
+            <span class="video-overlay"></span>
+            <span class="play-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="m8 5 12 7-12 7z" />
+              </svg>
+            </span>
+          </a>
+        </article>
+
+        <!-- Video 2 -->
+        <article class="video-card">
+          <a href="#" class="video-thumbnail" aria-label="Play family experience video">
+            <img
+              src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=1000&auto=format&fit=crop"
+              alt="Family spending time together"
+              loading="lazy"
+            />
+            <span class="video-overlay"></span>
+            <span class="play-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="m8 5 12 7-12 7z" />
+              </svg>
+            </span>
+          </a>
+        </article>
+
+        <!-- Video 3 -->
+        <article class="video-card">
+          <a href="#" class="video-thumbnail" aria-label="Play food experience video">
+            <img
+              src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=1000&auto=format&fit=crop"
+              alt="Food and drinks at a restaurant"
+              loading="lazy"
+            />
+            <span class="video-overlay"></span>
+            <span class="play-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="m8 5 12 7-12 7z" />
+              </svg>
+            </span>
+          </a>
+        </article>
+
+        <!-- Video 4 -->
+        <article class="video-card">
+          <a href="#" class="video-thumbnail" aria-label="Play dining experience video">
+            <img
+              src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1000&auto=format&fit=crop"
+              alt="Restaurant dining experience"
+              loading="lazy"
+            />
+            <span class="video-overlay"></span>
+            <span class="play-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="m8 5 12 7-12 7z" />
+              </svg>
+            </span>
+          </a>
+        </article>
+
+        <!-- Video 5 -->
+        <article class="video-card">
+          <a href="#" class="video-thumbnail" aria-label="Play drinks experience video">
+            <img
+              src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=1000&auto=format&fit=crop"
+              alt="Bar and drinks"
+              loading="lazy"
+            />
+            <span class="video-overlay"></span>
+            <span class="play-icon">
+              <svg viewBox="0 0 24 24">
+                <path d="m8 5 12 7-12 7z" />
+              </svg>
+            </span>
+          </a>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- Slider Navigation -->
+    <div class="experience-navigation">
+
+      <button
+        class="slider-arrow"
+        type="button"
+        data-prev
+        aria-label="Previous videos"
+        disabled
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="m15 18-6-6 6-6" />
+        </svg>
+      </button>
+
+      <button
+        class="slider-arrow active"
+        type="button"
+        data-next
+        aria-label="Next videos"
+      >
+        <svg viewBox="0 0 24 24">
+          <path d="m9 18 6-6-6-6" />
+        </svg>
+      </button>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* Main Section */
+  .experience {
+    width: 100%;
+    background: #F6F1EB;
+    padding: 0 0 120px;
+    overflow: hidden;
+  }
+
+  .experience-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* Heading */
+  .experience-header {
+    text-align: center;
+    padding: 0 24px;
+    margin-bottom: 56px;
+  }
+
+  .experience-header h2 {
+    margin: 0 0 8px;
+    color: #00323D;
+    font-family: 'Inlander', serif;
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 60px;
+    letter-spacing: -4px;
+    text-transform: capitalize;
+  }
+
+  .experience-header p {
+    margin: 0;
+
+    color: #4D4D4D;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 28px;
+  }
+
+  /* Carousel */
+  .experience-carousel {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .experience-track {
+    display: flex;
+    gap: 16px;
+    width: 100%;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .experience-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .video-card {
+    flex: 0 0 calc((100% - 24px) / 3);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  /* Video Thumbnail */
+  .video-thumbnail {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.28 / 1;
+    overflow: hidden;
+    background: #00323D;
+  }
+
+  .video-thumbnail img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+
+  .video-thumbnail:hover img {
+    transform: scale(1.04);
+  }
+
+  /* Dark Overlay */
+  .video-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.20);
+    transition: background 0.3s ease;
+  }
+
+  .video-thumbnail:hover .video-overlay {
+    background: rgba(0, 0, 0, 0.35);
+  }
+
+  /* Play Icon */
+  .play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+    border: 2px solid #FFF;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+  }
+
+  .video-thumbnail:hover .play-icon {
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+
+  .play-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: #FFF;
+    stroke: #FFF;
+    stroke-width: 1;
+    stroke-linejoin: round;
+  }
+
+  /* Slider Navigation */
+  .experience-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top:40px;
+  }
+
+  .slider-arrow {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: none;
+    border-radius: 4px;
+    background: rgba(130, 50, 28, 0.20);
+    color: #82321C;
+    cursor: pointer;
+    transition: background 0.2s ease;
+  }
+
+  /* Active State */
+  .slider-arrow.active:not(:disabled) {
+    background: #82321C;
+    color: #FFF;
+  }
+
+  /* Disabled State */
+  .slider-arrow:disabled {
+    background: rgba(130, 50, 28, 0.20);
+    color: rgba(130, 50, 28, 0.45);
+    cursor: not-allowed;
+  }
+
+  .slider-arrow svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Tablet */
+  @media (max-width: 960px) {
+    .video-card {
+      flex: 0 0 calc((100% - 12px) / 2);
+    }
+
+    .experience-header h2 {
+      font-size: 52px;
+      line-height: 56px;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .experience {
+      padding: 56px 0 60px;
+    }
+
+    .experience-header {
+      margin-bottom: 28px;
+    }
+
+    .experience-header h2 {
+      font-size: 42px;
+      line-height: 46px;
+    }
+
+    .experience-header p {
+      font-size: 14px;
+      line-height: 26px;
+    }
+
+    .experience-carousel {
+      padding: 0 20px;
+    }
+
+    .video-card {
+      flex: 0 0 100%;
+    }
+
+    .video-thumbnail {
+      aspect-ratio: 1.28 / 1;
+    }
+  }
+</style>
+
+<script>
+  document.querySelectorAll('[data-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>('[data-track]');
+    const container = carousel.closest('.experience-container');
+    const prev = container?.querySelector<HTMLButtonElement>('[data-prev]');
+    const next = container?.querySelector<HTMLButtonElement>('[data-next]');
+
+    if (!track || !prev || !next) return;
+
+    const updateButtons = () => {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= maxScroll - 2;
+
+      prev.classList.toggle('active', !prev.disabled);
+      next.classList.toggle('active', !next.disabled);
+    };
+
+    const slide = (direction: number) => {
+      const card = track.querySelector('.video-card');
+      if (!card) return;
+
+      const gap = parseFloat(getComputedStyle(track).gap) || 0;
+      const amount = card.getBoundingClientRect().width + gap;
+
+      track.scrollBy({
+        left: amount * direction,
+        behavior: 'smooth'
+      });
+    };
+
+    prev.addEventListener('click', () => slide(-1));
+    next.addEventListener('click', () => slide(1));
+
+    track.addEventListener('scroll', updateButtons);
+    window.addEventListener('resize', updateButtons);
+
+    updateButtons();
+  });
+</script>

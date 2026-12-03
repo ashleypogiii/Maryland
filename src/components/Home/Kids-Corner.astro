@@ -1,0 +1,237 @@
+
+<section class="kids-corner">
+  <div class="kids-container">
+
+    <!-- Left: Featured Image -->
+    <div class="kids-image-wrapper">
+
+      <!-- Decorative Background -->
+      <img
+        class="kids-image-background"
+        src="/Home/Maryland-Home-Kids-Corner-Image-Background.png"
+        alt=""
+        aria-hidden="true"
+        loading="lazy"
+      />
+
+      <!-- Main Image -->
+      <div class="kids-main-image">
+        <img
+          src="/Home/Maryland-Home-Kids-Corner-Image.jpg"
+          alt="Children enjoying the indoor playground at Maryland Tavern"
+          loading="lazy"
+        />
+      </div>
+
+    </div>
+
+    <!-- Right: Content -->
+    <div class="kids-content">
+
+      <h2>Kids Corner</h2>
+
+      <p>
+        The Maryland Tavern is the perfect place for family dining. With a
+        dedicated indoor playground for the kids, great value meals and
+        Kids Eat Free every Monday and Tuesday, there's something for
+        everyone to enjoy. Sit back, relax and make it a meal the whole
+        family will love.
+      </p>
+
+      <a href="/kids-corner" class="kids-button">
+        Learn More
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .kids-corner {
+    width: 100%;
+    background: #CBE6D2;
+    padding: 120px 0;
+    overflow: hidden;
+  }
+
+  .kids-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 64px;
+  }
+
+  /* Left Image */
+
+  .kids-image-wrapper {
+    position: relative;
+    width: 100%;
+    min-height: clamp(320px, 41.53vw, 598px);
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 10px;
+  }
+
+  .kids-image-background {
+    position: absolute;
+    width: clamp(0px, calc(100% - 20px), 637.613px);
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 637.613 / 575.842;
+    top: 0;
+    left: 0;
+
+    object-fit: fill;
+    z-index: 0;
+
+  }
+
+  .kids-main-image {
+    position: relative;
+    z-index: 1;
+    margin-top: 50px;
+    width: clamp(0px, calc(100% - 40px), 547.189px);
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 547.189 / 447.877;
+    box-sizing: border-box;
+
+    border: 16px solid #F6F1EB;
+
+    box-shadow:
+      0 12px 16px -4px rgba(0, 0, 0, 0.08),
+      0 4px 6px -2px rgba(0, 0, 0, 0.03);
+
+    transform: rotate(-7.34deg);
+  }
+
+  .kids-main-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* Right Content */
+
+  .kids-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .kids-content h2 {
+    margin: 0 0 8px;
+
+    color: #00323D;
+    font-family: 'Inlander', serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 56px;
+    letter-spacing: -3px;
+    text-transform: capitalize;
+  }
+
+  .kids-content p {
+    margin: 0 0 24px;
+
+    color: #4D4D4D;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 26px;
+  }
+
+  /* Learn More Button */
+
+  .kids-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 24px;
+
+    border: 1.5px solid #82321C;
+    background: transparent;
+    color: #82321C;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.16px;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+  }
+
+  .kids-button:hover {
+    background: #82321C;
+    color: #FFFFFF;
+  }
+
+  /* Responsive */
+
+  @media (max-width: 960px) {
+    .kids-container {
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+
+    .kids-content h2 {
+      font-size: 40px;
+      line-height: 46px;
+    }
+
+    .kids-main-image {
+      margin-top: 0;
+      border-width: 12px;
+    }
+
+    .kids-image-wrapper {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .kids-corner {
+      padding: 60px 0;
+    }
+
+    .kids-button {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .kids-container {
+      width: calc(100% - 40px);
+    }
+
+    .kids-image-wrapper {
+      padding: 25px 5px;
+    }
+
+    .kids-main-image {
+      border-width: 10px;
+    }
+
+    .kids-content h2 {
+      font-size: 36px;
+      line-height: 42px;
+    }
+
+    .kids-content p {
+      font-size: 13px;
+      line-height: 24px;
+    }
+  }
+</style>

@@ -1,0 +1,436 @@
+
+<section class="before-arrive">
+  <div class="before-arrive-container">
+
+    <!-- Section Heading -->
+    <div class="section-header">
+      <h2>Before You Arrive</h2>
+
+      <p>
+        Thinking of a trip to the tav? We've made it simple to get sorted
+        before you walk through the doors. Book a table, browse our current
+        menu, and check our socials for the latest on what's happening.
+      </p>
+
+      <div class="header-buttons">
+        <a href="/book-a-table" class="btn btn-primary">Book Now</a>
+        <a href="/become-a-member" class="btn btn-secondary">
+          Become a Member
+        </a>
+      </div>
+    </div>
+
+    <!-- Cards -->
+    <div class="arrive-grid">
+
+      <!-- Book a Table -->
+      <article class="arrive-card">
+        <div class="arrive-image arrive-image-book">
+          <img
+            src="/Home/Maryland-Home-Book-A-Table-Image-Grid.jpg"
+            alt="Maryland Tavern dining area"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="card-content">
+          <h3>Book a Table</h3>
+
+          <p>
+            Book ahead to reserve a table for your next lunch, dinner or
+            catch-up with family and friends at The Tav.
+          </p>
+
+          <a href="/book-a-table" class="btn btn-primary">
+            Book Now
+          </a>
+        </div>
+      </article>
+
+      <!-- Check the Menu -->
+      <article class="arrive-card">
+        <div class="arrive-image arrive-image-menu">
+          <img
+            src="/Home/Maryland-Home-Check-The-Menu-Grid.jpg"
+            alt="Maryland Tavern food and drinks"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="card-content">
+          <h3>Check the Menu</h3>
+
+          <p>
+            From our famous schnitzels to wood-fired pizzas and all your
+            pub favourites, there's something for everyone. Take a look
+            at our menu and find your next go-to meal.
+          </p>
+
+          <a href="/menu" class="btn btn-primary">
+            Menu
+          </a>
+        </div>
+      </article>
+
+      <!-- Follow Our Socials -->
+      <article class="arrive-card">
+        <div class="arrive-image arrive-image-socials">
+          <img
+            src="/Home/Maryland-Home-Follow-Our-Socials-Grid.jpg"
+            alt="Friends enjoying food and drinks at Maryland Tavern"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="card-content">
+          <h3>Follow Our Socials</h3>
+
+          <p>
+            Stay connected with what's happening at the Tav. Follow us on
+            Instagram and Facebook for the latest events, specials, new
+            menu items and a behind-the-scenes look at the Maryland Tavern.
+          </p>
+
+          <div class="social-links">
+            <a href="#" aria-label="Facebook">
+              <img src="/Home/Maryland-Facebook.png" alt="" />
+            </a>
+
+            <a href="#" aria-label="Instagram">
+              <img src="/Home/Maryland-Instagram.png" alt="" />
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- Sponsors -->
+    <div class="sponsors">
+      <h3>We Proudly Sponsor</h3>
+
+      <img
+        src="/Home/Maryland-Home-Sponsors-Logo.png"
+        alt="Maryland Tavern sponsor"
+        loading="lazy"
+      />
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* Main Section */
+  .before-arrive {
+    width: 100%;
+    background: #F6F1EB;
+    padding: 120px 0 120px;
+    overflow: hidden;
+  }
+
+  .before-arrive-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* Section Heading */
+  .section-header {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 56px;
+  }
+
+  .section-header h2 {
+    margin: 0 0 8px;
+    color: #00323D;
+    font-family: 'Inlander', serif;
+    font-size: 60px;
+    font-weight: 400;
+    line-height: 60px;
+    letter-spacing: -4px;
+    text-transform: capitalize;
+  }
+
+  .section-header p {
+    margin: 0;
+    color: #4D4D4D;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 28px;
+  }
+
+  /* Header Buttons */
+  .header-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+  }
+
+  .btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    padding: 12px 24px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.16px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.25s ease;
+  }
+
+  .btn-primary {
+    background: #82321C;
+    color: #FFF;
+    border: 1.5px solid #82321C;
+  }
+
+  .btn-primary:hover {
+    background: #652512;
+    border-color: #652512;
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: #82321C;
+    border: 1.5px solid #82321C;
+  }
+
+  .btn-secondary:hover {
+    background: #82321C;
+    color: #FFF;
+  }
+
+  /* Cards Grid */
+  .arrive-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px;
+    align-items: start;
+    width: 100%;
+  }
+
+  .arrive-card {
+    width: 100%;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Decorative Background Images */
+  .arrive-image {
+    position: relative;
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 327.1 / 214.745;
+    height: auto;
+    margin: 0 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Actual Foreground Images */
+  .arrive-image img {
+    display: block;
+    width: 83%;
+    height: 72%;
+    object-fit: cover;
+    transform-origin: center;
+  }
+
+  /* Backgrounds are already rotated in the exported PNGs.
+     Only rotate the actual foreground images. */
+
+  .arrive-image-book {
+    background-image: url('/Home/Maryland-Home-Book-A-Table-Background.png');
+  }
+
+  .arrive-image-book img {
+    transform: rotate(-3deg);
+  }
+
+  .arrive-image-menu {
+    background-image: url('/Home/Maryland-Home-Check-The-Menu-Background.png');
+  }
+
+  .arrive-image-menu img {
+    transform: rotate(3deg);
+  }
+
+  .arrive-image-socials {
+    background-image: url('/Home/Maryland-Home-Follow-Our-Socials-Background.png');
+  }
+
+  .arrive-image-socials img {
+    transform: rotate(-3deg);
+  }
+
+  /* Card Content */
+  .card-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .card-content h3 {
+    width: 100%;
+    margin: 0 0 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(0, 50, 61, 0.4);
+    letter-spacing:-1.92px;
+    color: #00323D;
+    font-family: 'Inlander', serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 36px;
+    text-transform: capitalize;
+  }
+
+  .card-content p {
+    width: 100%;
+    max-width: 360px;
+    margin: 0 0 24px;
+
+    color: #4D4D4D;
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 28px;
+  }
+
+  /* Social Links */
+  .social-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .social-links a {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #82321C;
+  }
+
+  .social-links img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+  }
+
+  /* Sponsors */
+  .sponsors {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 120px;
+    text-align: center;
+  }
+
+  .sponsors h3 {
+    margin: 0 0 28px;
+    color: #00323D;
+    font-family: 'Inlander', serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 40px;
+    text-transform: uppercase;
+  }
+
+  .sponsors img {
+    display: block;
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+  }
+
+  /* Tablet */
+  @media (max-width: 960px) {
+    .arrive-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .card-content h3 {
+      font-size: 26px;
+      line-height: 32px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .before-arrive {
+      padding: 56px 20px 60px;
+    }
+
+    .section-header {
+      margin-bottom: 48px;
+    }
+
+    .section-header h2 {
+      font-size: 42px;
+      line-height: 46px;
+    }
+
+    .arrive-grid {
+      grid-template-columns: 1fr;
+      gap: 56px;
+    }
+
+    .arrive-image {
+      width: 100%;
+      max-width: 500px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .card-content h3 {
+      font-size: 30px;
+      line-height: 36px;
+    }
+
+    .section-header p,
+    .card-content p {
+      font-size: 14px;
+      line-height: 26px;
+    }
+
+    .header-buttons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .header-buttons .btn {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .card-content .btn {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .sponsors {
+      margin-top: 72px;
+    }
+  }
+</style>

@@ -111,7 +111,7 @@
 
   .footer-logo img {
     display: block;
-    width: 195px;
+    width: auto;
     height: auto;
   }
 
@@ -241,7 +241,7 @@
 
   /* Responsive */
 
-  @media (max-width: 768px) {
+  @media (max-width: 960px) {
     .footer-main {
       padding: 45px 0 35px;
     }
@@ -250,13 +250,12 @@
       grid-template-columns: 1fr 1fr;
       gap: 40px 25px;
     }
+        .footer-logo {
+      align-self: center;
+    }
 
     .footer-brand {
       grid-column: 1 / -1;
-    }
-
-    .footer-logo img {
-      width: 170px;
     }
 
     .footer-links h2,
@@ -270,14 +269,10 @@
     }
 
     .hours-row {
-      grid-template-columns: 1fr;
-      gap: 0;
-      white-space: normal;
+      grid-template-columns: max-content 1fr;
+      gap: 10px;
     }
 
-    .hours-row span:last-child {
-      text-align: left;
-    }
 
     .footer-bottom-container {
       flex-direction: column;
@@ -291,18 +286,43 @@
     }
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
     .footer-container {
       grid-template-columns: 1fr;
-      gap: 35px;
+      gap: 40px;
+    }
+
+    .footer-bottom-container {
+      align-items: flex-start;
+      text-align: left;
     }
 
     .footer-brand {
       grid-column: auto;
     }
 
+    .footer-logo {
+      align-self: center;
+    }
+
+    .hours-row {
+      grid-template-columns: max-content 1fr;
+      gap: 10px;
+    }
+
+    .hours-row span:last-child {
+      text-align: right;
+    }
+      .footer-links h2,
+  .footer-hours h2 {
+        margin: 0 0 24px;
+  }
+  }
+
+  @media (max-width: 480px) {
     .hours-row {
       grid-template-columns: 100px 1fr;
     }
   }
+
 </style>

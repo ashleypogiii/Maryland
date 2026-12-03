@@ -1,0 +1,247 @@
+
+<section class="upcoming-events">
+  <div class="events-container">
+
+    <!-- Section Header -->
+    <div class="events-header">
+      <h2>Upcoming Events</h2>
+
+      <p>
+        Stay up-to-date with all the live entertainment, sports screenings,
+        and special events happening at the Maryland Tavern. There's always
+        something exciting in the calendar!
+      </p>
+
+      <div class="events-buttons">
+        <a href="/book-now" class="button button-primary">
+          Book Now
+        </a>
+
+        <a href="/whats-on" class="button button-secondary">
+          See All Events
+        </a>
+      </div>
+    </div>
+
+    <!-- Events Grid -->
+    <div class="events-grid">
+
+      <!-- Event 1 -->
+      <a class="event-card event-card-brown">
+        <img
+          src="/Home/Maryland-Home-Upcoming-Events-Grid-1.png"
+          alt="Maryland Tavern Musical Bingo event"
+          loading="lazy"
+        />
+      </a>
+
+      <!-- Event 2 -->
+      <a class="event-card event-card-teal">
+        <img
+          src="/Home/Maryland-Home-Upcoming-Events-Grid-2.png"
+          alt="Maryland Tavern Saturday Nights event"
+          loading="lazy"
+        />
+      </a>
+
+      <!-- Event 3 -->
+      <a class="event-card event-card-brown">
+        <img
+          src="/Home/Maryland-Home-Upcoming-Events-Grid-3.png"
+          alt="Australia versus USA live sports screening"
+          loading="lazy"
+        />
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .upcoming-events {
+    width: 100%;
+    background: #F6F1EB;
+    padding: 120px 0;
+  }
+
+  .events-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  /* Section Header */
+
+  .events-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .events-header h2 {
+    margin: 0 0 8px;
+
+    color: #00323D;
+    font-family: 'Inlander', serif;
+    font-size: 48px;
+    font-weight: 400;
+    line-height: 56px;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+  }
+
+  .events-header p {
+    max-width: 600px;
+    margin: 0 0 24px;
+
+    color: #4D4D4D;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 24px;
+  }
+
+  /* Buttons */
+
+  .events-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 44px;
+    padding: 10px 24px;
+
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.16px;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+  }
+
+  .button-primary {
+    background: #82321C;
+    color: #FFFFFF;
+    border: 1.5px solid #82321C;
+  }
+
+  .button-primary:hover {
+    background: #652512;
+    border-color: #652512;
+  }
+
+  .button-secondary {
+    background: transparent;
+    color: #82321C;
+    border: 1.5px solid #82321C;
+  }
+
+  .button-secondary:hover {
+    background: #82321C;
+    color: #FFFFFF;
+  }
+
+  /* Events Grid */
+
+  .events-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .event-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    aspect-ratio: 306 / 380;
+    overflow: hidden;
+    padding: 40px;
+    box-sizing: border-box;
+
+    text-decoration: none;
+  }
+
+  .event-card-brown {
+    background: #82321C;
+  }
+
+  .event-card-teal {
+    background: #00323D;
+  }
+
+  .event-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    transition: transform 0.4s ease;
+  }
+
+
+  /* Responsive */
+
+  @media (max-width: 960px) {
+    .upcoming-events {
+      padding: 56px 0;
+    }
+
+    .events-header h2 {
+      font-size: 40px;
+      line-height: 46px;
+    }
+
+    .events-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 640px) {
+
+    .events-container {
+      width: calc(100% - 40px);
+    }
+
+    .events-header h2 {
+      font-size: 34px;
+      line-height: 40px;
+    }
+
+    .events-header p {
+      font-size: 13px;
+      line-height: 22px;
+    }
+
+    .events-buttons {
+      width: 100%;
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .events-buttons .button {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .events-grid {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+  }
+</style>

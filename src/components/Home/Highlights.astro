@@ -22,6 +22,14 @@
   <div class="highlights-container">
 
     <article class="highlight-card">
+      <a class="highlight-image mobile-highlight-image">
+        <img
+          src="/Home/Maryland-Home-Our-Menus.jpg"
+          alt="Maryland Tavern food and menu"
+          loading="lazy"
+        />
+      </a>
+
       <div class="highlight-content">
         <h2>Our Menus</h2>
         <p>
@@ -41,6 +49,14 @@
     </article>
 
     <article class="highlight-card">
+      <a class="highlight-image mobile-highlight-image">
+        <img
+          src="/Home/Maryland-Home-Whats-On.jpg"
+          alt="Maryland Tavern entertainment and dining area"
+          loading="lazy"
+        />
+      </a>
+
       <div class="highlight-content">
         <h2>What's On</h2>
         <p>
@@ -103,6 +119,10 @@
   overflow: hidden;
 }
 
+.mobile-highlight-image {
+  display: none;
+}
+
 .highlight-image img {
   display: block;
   width: 100%;
@@ -113,17 +133,6 @@
 
 
 
-  /* Content */
-/* Content container */
-.highlights-container {
-  width: calc(100% - 48px);
-  max-width: 1400px;
-  margin: 0 auto;
-
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
   .highlight-content {
     display: flex;
     flex-direction: column;
@@ -187,7 +196,7 @@
 
   /* Responsive */
 
-  @media (max-width: 768px) {
+  @media (max-width: 960px) {
     .highlights {
       padding: 45px 0 60px;
     }
@@ -197,24 +206,30 @@
       gap: 45px;
     }
 
+    .highlights-images {
+      display: none;
+    }
+
+    .mobile-highlight-image {
+      display: block;
+      width: calc(100% + 48px);
+      margin-left: -24px;
+    }
+
     .highlight-content h2 {
       font-size: 48px;
       line-height: 52px;
     }
   }
-@media (max-width: 768px) {
-  .highlights-images {
-    grid-template-columns: 1fr;
-  }
 
-  .highlights-container {
-    grid-template-columns: 1fr;
-    gap: 45px;
-  }
-}
-  @media (max-width: 480px) {
+  @media (max-width: 640px) {
     .highlights-container {
       width: calc(100% - 40px);
+    }
+
+    .mobile-highlight-image {
+      width: calc(100% + 40px);
+      margin-left: -20px;
     }
 
     .highlight-content h2 {
