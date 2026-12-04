@@ -47,12 +47,12 @@
 <style>
   .special-events {
     width: 100%;
-    padding: 0 0 120px;
+    padding: 0 0 clamp(64px, 8.333vw, 120px);
     background: #f6f1eb;
   }
 
   .special-events-container {
-    width: calc(100% - 56px);
+    width: calc(100% - 48px);
     max-width: 1400px;
     margin: 0 auto;
   }
@@ -68,7 +68,7 @@
   .special-events-header h2 {
     margin: 0 0 24px;
     color: #00323d;
-    font: 400 60px/1.1 'Inlander', Georgia, serif;
+    font: 400 clamp(42px, 4.167vw, 60px)/1.1 'Inlander', Georgia, serif;
     text-transform: uppercase;
   }
 
@@ -117,7 +117,7 @@
   .event-card h3 {
     margin: 18px 0 0;
     color: #00323d;
-    font: 400 40px 'Inlander', Georgia, serif;
+    font: 400 clamp(28px, 2.778vw, 40px)/1.15 'Inlander', Georgia, serif;
     text-transform: uppercase;
   }
 
@@ -131,11 +131,11 @@
 
   @media (max-width: 960px) {
     .special-events {
-      padding: 56px 0;
+      padding: clamp(64px, 8.333vw, 120px) 0;
     }
 
     .special-events-header h2 {
-      font-size: 48px;
+      font-size: clamp(42px, 4.167vw, 60px);
     }
 
     .special-events-grid {
@@ -143,17 +143,17 @@
     }
 
     .event-card h3 {
-      font-size: 28px;
+      font-size: clamp(28px, 2.778vw, 40px);
     }
   }
 
   @media (max-width: 640px) {
     .special-events {
-      padding: 44px 0;
+      padding: clamp(64px, 8.333vw, 120px) 0;
     }
 
     .special-events-container {
-      width: calc(100% - 40px);
+      width: calc(100% - 48px);
     }
 
     .special-events-header {
@@ -161,7 +161,7 @@
     }
 
     .special-events-header h2 {
-      font-size: 36px;
+      font-size: clamp(42px, 4.167vw, 60px);
     }
 
     .special-events-header p {
@@ -180,7 +180,7 @@
 
     .event-card h3 {
       margin-top: 16px;
-      font-size: 26px;
+      font-size: clamp(28px, 2.778vw, 40px);
     }
 
     .event-card p {

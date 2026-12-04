@@ -82,7 +82,7 @@
   .highlights {
     width: 100%;
     background: #F6F1EB;
-    padding: 120px 0 120px;
+    padding: clamp(64px, 8.333vw, 120px) 0 clamp(64px, 8.333vw, 120px);
   }
 
   .highlights-container {
@@ -145,7 +145,7 @@
 
     color: #00323D;
     font-family: 'Inlander', serif;
-    font-size: 60px;
+    font-size: clamp(42px, 4.167vw, 60px);
     font-weight: 400;
     line-height: 60px;
     letter-spacing: -4px;
@@ -198,7 +198,7 @@
 
   @media (max-width: 960px) {
     .highlights {
-      padding: 45px 0 60px;
+      padding: clamp(64px, 8.333vw, 120px) 0 clamp(64px, 8.333vw, 120px);
     }
 
     .highlights-container {
@@ -217,14 +217,14 @@
     }
 
     .highlight-content h2 {
-      font-size: 48px;
+      font-size: clamp(42px, 4.167vw, 60px);
       line-height: 52px;
     }
   }
 
   @media (max-width: 640px) {
     .highlights-container {
-      width: calc(100% - 40px);
+      width: calc(100% - 48px);
     }
 
     .mobile-highlight-image {
@@ -233,7 +233,7 @@
     }
 
     .highlight-content h2 {
-      font-size: 42px;
+      font-size: clamp(42px, 4.167vw, 60px);
       line-height: 46px;
     }
 

@@ -35,8 +35,8 @@ const { title = 'Maryland Tavern' } = Astro.props;
   </head>
 
   <body>
-    <header>
-      <TopBar />
+    <TopBar />
+    <header class="site-header">
       <Navbar />
     </header>
 
@@ -44,6 +44,54 @@ const { title = 'Maryland Tavern' } = Astro.props;
       <slot />
     </main>
 	<Footer/>
+
+    <script is:inline>
+      document.documentElement.classList.add('js');
+
+      const startAnimations = () => {
+        const targets = document.querySelectorAll(
+          'main > section > *, main article, main form, main iframe, ' +
+          'main [class*="-card"], main [class*="-item"], ' +
+          'main [class*="-grid"] > *, main [class*="-details"], ' +
+          'main [class*="-copy"]'
+        );
+
+        if (!('IntersectionObserver' in window)) {
+          targets.forEach((target) => target.classList.add('is-visible'));
+          return;
+        }
+
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            });
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
+        );
+
+        targets.forEach((target, index) => {
+          target.classList.add('reveal');
+          const heroDelay =
+            target.parentElement && target.parentElement.matches('section[class*="hero"]')
+              ? 250
+              : 0;
+          target.style.setProperty(
+            '--reveal-delay',
+            `${heroDelay + Math.min(index % 5, 4) * 70}ms`
+          );
+          observer.observe(target);
+        });
+      };
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', startAnimations, { once: true });
+      } else {
+        startAnimations();
+      }
+    </script>
   </body>
 </html>
 
@@ -87,14 +135,59 @@ const { title = 'Maryland Tavern' } = Astro.props;
     color: #000;
   }
 
-  header {
+  .site-header {
+    position: sticky;
+    top: 0;
     width: 100%;
-    position: relative;
     z-index: 100;
   }
 
   main {
     width: 100%;
     min-height: 100vh;
+  }
+
+  :global(.js) :global(main) :global(.reveal) {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+      transform 700ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+  }
+
+  :global(.js) :global(main) :global(.reveal.is-visible) {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  :global(.js) :global(.topbar),
+  :global(.js) :global(.site-header) {
+    animation: site-enter 600ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  :global(.js) :global(.site-header) {
+    animation-delay: 80ms;
+  }
+
+  @keyframes site-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) :global(main) :global(.reveal),
+    :global(.js) :global(.topbar),
+    :global(.js) :global(.site-header) {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+      transition: none !important;
+    }
   }
 </style>

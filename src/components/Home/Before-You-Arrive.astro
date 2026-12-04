@@ -124,7 +124,7 @@
   .before-arrive {
     width: 100%;
     background: #F6F1EB;
-    padding: 120px 0 120px;
+    padding: clamp(64px, 8.333vw, 120px) 0 clamp(64px, 8.333vw, 120px);
     overflow: hidden;
   }
 
@@ -145,9 +145,9 @@
     margin: 0 0 8px;
     color: #00323D;
     font-family: 'Inlander', serif;
-    font-size: 60px;
+    font-size: clamp(42px, 4.167vw, 60px);
     font-weight: 400;
-    line-height: 60px;
+    line-height: 1;
     letter-spacing: -4px;
     text-transform: capitalize;
   }
@@ -296,9 +296,9 @@
     letter-spacing:-1.92px;
     color: #00323D;
     font-family: 'Inlander', serif;
-    font-size: 32px;
+    font-size: clamp(24px, 2.222vw, 32px);
     font-weight: 400;
-    line-height: 36px;
+    line-height: 1.125;
     text-transform: capitalize;
   }
 
@@ -343,7 +343,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    margin-top: 120px;
+    margin-top: clamp(64px, 8.333vw, 120px);
     text-align: center;
   }
 
@@ -351,9 +351,9 @@
     margin: 0 0 28px;
     color: #00323D;
     font-family: 'Inlander', serif;
-    font-size: 32px;
+    font-size: clamp(28px, 2.778vw, 40px);
     font-weight: 400;
-    line-height: 40px;
+    line-height: 1.1;
     text-transform: uppercase;
   }
 
@@ -372,14 +372,14 @@
     }
 
     .card-content h3 {
-      font-size: 26px;
-      line-height: 32px;
+      font-size: clamp(24px, 2.222vw, 32px);
+      line-height: 1.125;
     }
   }
 
   @media (max-width: 640px) {
     .before-arrive {
-      padding: 56px 20px 60px;
+      padding: clamp(64px, 8.333vw, 120px) 0;
     }
 
     .section-header {
@@ -387,8 +387,8 @@
     }
 
     .section-header h2 {
-      font-size: 42px;
-      line-height: 46px;
+      font-size: clamp(42px, 4.167vw, 60px);
+      line-height: 1;
     }
 
     .arrive-grid {
@@ -404,8 +404,8 @@
     }
 
     .card-content h3 {
-      font-size: 30px;
-      line-height: 36px;
+      font-size: clamp(24px, 2.222vw, 32px);
+      line-height: 1.125;
     }
 
     .section-header p,

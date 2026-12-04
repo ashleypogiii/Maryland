@@ -42,12 +42,12 @@
 <style>
   .weekly-specials {
     width: 100%;
-    padding: 120px 0 80px;
+    padding: clamp(64px, 8.333vw, 120px) 0 clamp(40px, 5.556vw, 80px);
     background: #f6f1eb;
   }
 
   .weekly-container {
-    width: calc(100% - 56px);
+    width: calc(100% - 48px);
     max-width: 1400px;
     margin: 0 auto;
   }
@@ -60,7 +60,7 @@
   .weekly-header h2 {
     margin: 0 0 4px;
     color: #00323d;
-    font: 400 60px 'Inlander', Georgia, serif;
+    font: 400 clamp(42px, 4.167vw, 60px)/1.1 'Inlander', Georgia, serif;
     text-transform: uppercase;
   }
 
@@ -93,7 +93,7 @@
   .special-card h4 {
     margin: 2px 8px 8px;
     color: #00323d;
-    font: 400 32px 'Inlander', Georgia, serif;
+    font: 400 clamp(20px, 2.222vw, 32px)/1.15 'Inlander', Georgia, serif;
     text-transform: uppercase;
   }
 
@@ -114,17 +114,17 @@
     }
 
     .weekly-header h2 {
-      font-size: 42px;
+      font-size: clamp(42px, 4.167vw, 60px);
     }
   }
 
   @media (max-width: 640px) {
     .weekly-specials {
-      padding: 44px 0;
+      padding: clamp(64px, 8.333vw, 120px) 0 clamp(40px, 5.556vw, 80px);
     }
 
     .weekly-container {
-      width: calc(100% - 40px);
+      width: calc(100% - 48px);
     }
 
     .weekly-header {
@@ -132,7 +132,7 @@
     }
 
     .weekly-header h2 {
-      font-size: 36px;
+      font-size: clamp(42px, 4.167vw, 60px);
     }
 
     .specials-grid {

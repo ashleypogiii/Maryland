@@ -269,34 +269,19 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
     display: none;
   }
 
-  @media (min-width: 960px) and (max-width: 1314px) {
+  @media (min-width: 1201px) and (max-width: 1330px) {
     .nav-links {
-      position: static;
-      left: auto;
-      margin-right: auto;
-      transform: none;
-    }
-
-    .nav-buttons {
-      margin-left: 0;
+      gap: 32px;
     }
   }
 
-  @media (max-width: 1094px) {
-    .nav-content {
-      gap: 20px;
-    }
-
-    .nav-links {
-      gap: 30px;
-    }
-
+  @media (min-width: 1201px) and (max-width: 1271px) {
     .btn {
       padding: 10px 16px;
     }
   }
 
-  @media (max-width: 959px) {
+  @media (max-width: 1200px) {
     .navbar-container {
       min-height: 75px;
     }
@@ -409,7 +394,7 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
       margin: 0;
       color: #000;
       font-family: 'Poppins', sans-serif;
-      font-size: 18px;
+      font-size: clamp(15px, 1.25vw, 18px);
       font-weight: 600;
       line-height: 20px;
       margin-bottom: 24px;

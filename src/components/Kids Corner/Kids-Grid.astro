@@ -1,0 +1,114 @@
+---
+const galleryImages = [
+  {
+    src: '/Kids Corner/Maryland-Kids-Corner-Grid-1.jpg',
+    alt: 'A child enjoying a kids meal at Maryland Tavern',
+  },
+  {
+    src: '/Kids Corner/Maryland-Kids-Corner-Grid-2.jpg',
+    alt: 'A child enjoying food with family at Maryland Tavern',
+  },
+  {
+    src: '/Kids Corner/Maryland-Kids-Corner-Grid-3.jpg',
+    alt: 'Two children playing together in the indoor play area',
+  },
+  {
+    src: '/Kids Corner/Maryland-Kids-Corner-Grid-4.jpg',
+    alt: 'A parent and child enjoying the indoor play area',
+  },
+];
+---
+
+<section class="kids-gallery" aria-labelledby="kids-gallery-title">
+  <div class="kids-gallery-container">
+    <header class="kids-gallery-heading">
+      <h2 id="kids-gallery-title">Ask Our Friendly Staff<br />For A Kids Pack!</h2>
+      <p>
+        Every kids’ meal comes with an activity workbook and an ice cream, making mealtime extra fun for
+        the little ones. Plus, we run exciting activities throughout the school holidays, so be sure to
+        book your visit and join in the fun at Maryland Tavern.
+      </p>
+    </header>
+
+    <div class="kids-gallery-grid">
+      {galleryImages.map((image) => (
+        <img src={image.src} alt={image.alt} loading="lazy" />
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .kids-gallery {
+    width: 100%;
+    padding: clamp(40px, 5.556vw, 80px) 0 clamp(64px, 8.333vw, 120px);
+    background: #F6F1EB;
+  }
+
+  .kids-gallery-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .kids-gallery-heading {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    text-align: center;
+  }
+
+  .kids-gallery-heading h2 {
+    margin: 0;
+    color: #00323D;
+    font: 400 clamp(28px, 2.778vw, 40px)/1.05 'Inlander', Georgia, serif;
+    text-transform: uppercase;
+  }
+
+  .kids-gallery-heading p {
+    margin: 12px 0 0;
+    color: #4D4D4D;
+    font: 400 12px/20px 'Poppins', sans-serif;
+  }
+
+  .kids-gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .kids-gallery-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  @media (max-width: 960px) {
+    .kids-gallery {
+      padding: clamp(40px, 5.556vw, 80px) 0 clamp(64px, 8.333vw, 120px);
+    }
+
+    .kids-gallery-container {
+      width: calc(100% - 48px);
+    }
+
+    .kids-gallery-heading {
+      margin-bottom: 28px;
+    }
+
+    .kids-gallery-heading h2 {
+      font-size: clamp(28px, 2.778vw, 40px);
+    }
+
+    .kids-gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .kids-gallery-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
