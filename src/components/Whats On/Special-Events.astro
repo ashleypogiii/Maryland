@@ -1,0 +1,191 @@
+<section class="special-events" aria-labelledby="special-events-title">
+  <div class="special-events-container">
+    <header class="special-events-header">
+      <h2 id="special-events-title">Special Events</h2>
+      <p>
+        There's always something happening, from live sport and live music to weekly specials and
+        great food and drinks. With something for everyone, check back regularly to see what's on
+        and plan your next visit.
+      </p>
+      <a class="member-button" href="/membership">Become a Member</a>
+    </header>
+
+    <div class="special-events-grid">
+      <article class="event-card">
+        <img
+          class="event-image"
+          src="/Whats%20On/Maryland-Whats-On-Live-Music.jpg"
+          alt="Monthly live music at Maryland Tavern"
+          loading="lazy"
+        />
+        <h3>Live Music</h3>
+        <p>
+          Join us every Saturday throughout July for live music, featuring a different local act
+          each week. Grab a drink, settle in and enjoy great tunes, great food and a lively
+          atmosphere at Maryland Tavern. Head to our social pages for more details!
+        </p>
+      </article>
+
+      <article class="event-card">
+        <img
+          class="event-image"
+          src="/Whats%20On/Maryland-Whats-On-Monthly-Themed-Trivia.jpg"
+          alt="Monthly themed trivia at Maryland Tavern"
+          loading="lazy"
+        />
+        <h3>Monthly Themed Trivia</h3>
+        <p>
+          Put your knowledge to the test at our Monthly Themed Trivia Nights – held on the second
+          Monday of every month from 7pm. Check out the monthly theme on our social pages – and
+          make sure to book a table!
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .special-events {
+    width: 100%;
+    padding: 0 0 120px;
+    background: #f6f1eb;
+  }
+
+  .special-events-container {
+    width: calc(100% - 56px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .special-events-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0 auto 40px;
+    text-align: center;
+  }
+
+  .special-events-header h2 {
+    margin: 0 0 24px;
+    color: #00323d;
+    font: 400 60px/1.1 'Inlander', Georgia, serif;
+    text-transform: uppercase;
+  }
+
+  .special-events-header p {
+    max-width: 800px;
+    margin: 0 auto 40px;
+    color: #555;
+    font: 400 16px/1.7 'Poppins', sans-serif;
+  }
+
+  .member-button {
+    display: inline-flex;
+    min-height: 44px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 24px;
+    border: 1.5px solid #82321c;
+    color: #82321c;
+    font: 600 14px/24px 'Poppins', sans-serif;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .member-button:hover {
+    background: #82321c;
+    color: #fff;
+  }
+
+  .special-events-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .event-card {
+    min-width: 0;
+  }
+
+  .event-image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .event-card h3 {
+    margin: 18px 0 0;
+    color: #00323d;
+    font: 400 40px 'Inlander', Georgia, serif;
+    text-transform: uppercase;
+  }
+
+  .event-card p {
+    margin: 0;
+    padding-top: 8px;
+
+    color: #555;
+    font: 400 16px/1.65 'Poppins', sans-serif;
+  }
+
+  @media (max-width: 960px) {
+    .special-events {
+      padding: 56px 0;
+    }
+
+    .special-events-header h2 {
+      font-size: 48px;
+    }
+
+    .special-events-grid {
+      gap: 16px;
+    }
+
+    .event-card h3 {
+      font-size: 28px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .special-events {
+      padding: 44px 0;
+    }
+
+    .special-events-container {
+      width: calc(100% - 40px);
+    }
+
+    .special-events-header {
+      margin-bottom: 28px;
+    }
+
+    .special-events-header h2 {
+      font-size: 36px;
+    }
+
+    .special-events-header p {
+      font-size: 13px;
+      line-height: 22px;
+    }
+
+    .member-button {
+      width: 100%;
+    }
+
+    .special-events-grid {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .event-card h3 {
+      margin-top: 16px;
+      font-size: 26px;
+    }
+
+    .event-card p {
+      font-size: 13px;
+      line-height: 22px;
+    }
+  }
+</style>

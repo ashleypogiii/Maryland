@@ -1,0 +1,630 @@
+---
+const foodColumns = [
+  {
+    sections: [
+      {
+        title: 'Entrées & Starters',
+        priceLabel: 'M / NM',
+        items: [
+          { name: 'Garlic & Herb Butter Cob Loaf', tags: ['V'], price: '12 / 16', note: 'Add Cheese $2' },
+          { name: 'Bruschetta', tags: ['V'], price: '14 / 16', note: 'Medley tomato, Spanish onion, fresh basil, confit garlic, fetta & balsamic glaze' },
+          { name: 'Szechuan Salt & Pepper Squid', tags: ['I', 'GF'], price: '17 / 19', note: 'Aioli & lemon' },
+          { name: 'South West Fried Chicken Wings', price: '17 / 19', note: 'Chilli, shallots & Korean hot sauce' },
+          { name: 'Southern Fried Popcorn Chicken', price: '16 / 17', note: 'Glazed with hot honey & served with ranch sauce' },
+          { name: 'Bowl of Fries', tags: ['V', 'GF'], price: '10 / 12', note: 'Make it Loaded $16/18', detail: 'Seasoned fries loaded with Hickory BBQ sauce, bacon, jalapeños & mozzarella, topped with cheese sauce & shallots' },
+          { name: 'Wood Fire Roasted King Prawns (3)', tags: ['I', 'GF'], price: '21 / 23', note: 'Chimichurri, lemon & herbs' },
+          { name: 'Duck Spring Rolls (4)', price: '16 / 18', note: 'Plum dipper & pickled onions' },
+        ],
+      },
+    ],
+  },
+  {
+    sections: [
+      {
+        title: 'From The Grill',
+        priceLabel: 'M / NM',
+        items: [
+          { name: '250g True North Black Onyx MB2+ Rump Steak', tags: ['GF'], price: '31 / 33' },
+          { name: '280g Grain Fed Scotch Fillet', tags: ['GF'], price: '43 / 46' },
+          { name: 'Dry Aged Selection', tags: ['GF'], price: 'MP', note: 'Add cutlet $9' },
+        ],
+      },
+      {
+        title: 'Woodfired Pizza',
+        items: [
+          { name: 'Margherita', tags: ['V'], price: '20 / 21', note: 'House made pizza sauce, basil & mozzarella' },
+          { name: 'Hawaiian', price: '23 / 25', note: 'House made pizza sauce, pineapple, shaved leg ham & mozzarella' },
+          { name: 'Loaded Pepperoni', price: '25 / 27', note: 'House made pizza sauce, pepperoni & mozzarella' },
+          { name: 'Veggie Fix', tags: ['V'], price: '25 / 27', note: 'House made pizza sauce, mushroom, baby spinach, olives, capsicum & parmesan' },
+        ],
+      },
+    ],
+  },
+];
+
+const drinkColumns = [
+  [
+    {
+      title: 'Sparkling',
+      wines: [
+        { name: 'Willowglen Brut', origin: 'Riverina, New South Wales', glass: '7.5 / 8', bottle: '32 / 34' },
+        { name: 'Da Luca Prosecco', origin: 'Veneto, Italy', glass: '9.5 / 10', bottle: '40 / 42' },
+        { name: 'Wolf Blass Pink Moscato', origin: 'South East Australia', glass: '8 / 8.5', bottle: '35 / 37' },
+        { name: 'Veuve Clicquot', origin: 'Champagne, France', glass: '12 / 12.5', bottle: '120 / 130', size: '250ml' },
+      ],
+    },
+    {
+      title: 'White',
+      wines: [
+        { name: 'Vivo Sauvignon Blanc', origin: 'Riverina, New South Wales', glass: '7.5 / 8', large: '11.5 / 12', bottle: '32 / 34' },
+        { name: '3 Tales Sauvignon Blanc', origin: 'Marlborough, New Zealand', glass: '8.5 / 9', large: '12.5 / 13', bottle: '37 / 39' },
+        { name: 'Tempus Two Verdelho', origin: 'Hunter Valley, NSW', glass: '10 / 10.5', large: '13.5 / 14', bottle: '42 / 44' },
+        { name: 'Bay of Stones Chardonnay', origin: 'South Australia', glass: '8 / 8.5', large: '12 / 12.5', bottle: '35 / 37' },
+        { name: 'Regional Classic Chardonnay', origin: 'Tumbarumba, New South Wales', glass: '11.5 / 12', large: '13.5 / 14', bottle: '53 / 55' },
+        { name: 'Bella Riva Pinot Grigio', origin: 'King Valley, Victoria', glass: '9.5 / 10', large: '13 / 13.5', bottle: '41 / 43' },
+      ],
+    },
+  ],
+  [
+    {
+      title: 'Red',
+      wines: [
+        { name: 'Willowglen Cabernet Merlot', origin: 'Riverina, New South Wales', glass: '7.5 / 8', large: '11.5 / 12', bottle: '32 / 34' },
+        { name: 'The Deen Shiraz', origin: 'Heathcote & Rutherglen, Australia', glass: '8.5 / 9', large: '12.5 / 13', bottle: '37 / 39' },
+        { name: 'St Hallett Black Clay Shiraz', origin: 'Barossa, South Australia', glass: '12 / 12.5', large: '18.5 / 19', bottle: '54 / 56' },
+        { name: 'Grayling Pinot Noir', origin: 'Marlborough, New Zealand', glass: '9 / 9.5', large: '12.5 / 13', bottle: '39 / 41' },
+        { name: 'DB Cabernet Sauvignon', origin: 'Riverina, New South Wales', glass: '8 / 8.5', large: '12 / 12.5', bottle: '35 / 37' },
+        { name: 'Penfolds Bin28', origin: 'Multi-Region, Australia', glass: '—', bottle: '85 / 90', bottleOnly: true },
+      ],
+    },
+    {
+      title: 'Rosé + Sweet',
+      wines: [
+        { name: 'Willowglen Moscato', origin: 'Riverina, New South Wales', glass: '8 / 8.5', bottle: '35 / 37' },
+        { name: 'Days Of Rosé', origin: 'South Australia', glass: '9.5 / 10', bottle: '40 / 42' },
+      ],
+    },
+  ],
+];
+
+const lunchItems = [
+  { name: 'Mexican Pizza', tags: ['GFO', '+4'], price: '15 / 18', note: 'Spiced beef & bean mix, Spanish onion, jalapeños, house made pizza sauce, mozzarella, topped with sour cream & shallots' },
+  { name: 'Aussie Curried Snags', tags: ['GF'], price: '15 / 18', note: 'Butchers sausage, winter vegetables, Keen’s curry sauce, served with buttered mash' },
+  { name: 'Spiced Pumpkin Risotto', tags: ['GF', 'V'], price: '15 / 18', note: 'Roasted pumpkin, Spanish onion, truss tomato, baby spinach, cream & parmesan' },
+  { name: 'Bacon & Egg Sando', tags: ['GFO', '+4'], price: '15 / 18', note: 'Crispy bacon, fried eggs, roquette, tomato & caramelised onion jam' },
+  { name: 'Caesar Wrap', price: '15 / 18', note: 'Chicken, bacon, cos lettuce, parmesan & house made dressing, served with chips' },
+];
+
+const tabs = [
+  { id: 'foods', label: 'Foods', icon: 'food' },
+  { id: 'drinks', label: 'Drinks', icon: 'drink' },
+  { id: 'lunch-specials', label: 'Lunch Specials', icon: 'special' },
+];
+---
+
+<section class="menus" data-menu aria-label="Maryland Tavern menus">
+  <div class="menus-container">
+    <div class="menu-tabs" role="tablist" aria-label="Menu categories">
+      {tabs.map((tab, index) => (
+        <button
+          class:list={["menu-tab", { active: index === 0 }]}
+          id={`tab-${tab.id}`}
+          type="button"
+          role="tab"
+          aria-selected={index === 0 ? 'true' : 'false'}
+          aria-controls={`panel-${tab.id}`}
+          tabindex={index === 0 ? '0' : '-1'}
+          data-menu-tab={tab.id}
+        >
+          <span class="tab-icon" aria-hidden="true">
+            {tab.icon === 'drink' ? (
+              <svg viewBox="0 0 24 24"><path d="M5 3h14l-6 8v7h4v2H7v-2h4v-7L5 3Z" /><path d="M8 7h8" /></svg>
+            ) : tab.icon === 'special' ? (
+              <svg viewBox="0 0 24 24"><path d="M12 3c4.5 0 8 3.4 8 8s-3.5 10-8 10-8-5.5-8-10 3.5-8 8-8Z" /><path d="M7 12c2-2 4-2 6 0s4 2 6 0M8 15c1.5-1.3 3-1.3 4.5 0s3 1.3 4.5 0" /></svg>
+            ) : (
+              <svg viewBox="0 0 24 24"><path d="M4 12c0-4.4 3.6-8 8-8s8 3.6 8 8" /><path d="M3 12h18v2a7 7 0 0 1-7 7h-4a7 7 0 0 1-7-7v-2Z" /><path d="M7 8c1 .7 1 1.4 0 2M12 6c1 .7 1 1.4 0 2M17 8c1 .7 1 1.4 0 2" /></svg>
+            )}
+          </span>
+          <span>{tab.label}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="menu-panels">
+      <div class="menu-panel" id="panel-foods" role="tabpanel" aria-labelledby="tab-foods" data-menu-panel="foods">
+        <div class="food-columns">
+          {foodColumns.map((column) => (
+            <div class="food-column">
+              {column.sections.map((section) => (
+                <section class="menu-section">
+                  <header class="section-heading">
+                    <h2>{section.title}</h2>
+                    {section.priceLabel && <span>{section.priceLabel}</span>}
+                  </header>
+                  <div class="menu-items">
+                    {section.items.map((item) => (
+                      <article class="menu-item">
+                        <div class="item-heading">
+                          <h3>
+                            {item.name}
+                            {item.tags?.map((tag) => <span class="tag"> {tag}</span>)}
+                          </h3>
+                          <strong>{item.price}</strong>
+                        </div>
+                        {item.note && <p>{item.note}</p>}
+                        {'detail' in item && item.detail && <small>{item.detail}</small>}
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-drinks" role="tabpanel" aria-labelledby="tab-drinks" data-menu-panel="drinks" hidden>
+        <div class="drink-columns">
+          {drinkColumns.map((column) => (
+            <div class="drink-column">
+              {column.map((section) => (
+                <section class="drink-section">
+                  <header class="section-heading"><h2>{section.title}</h2></header>
+                  <div class="wine-list">
+                    {section.wines.map((wine) => (
+                      <article class="wine-item">
+                        <div class="wine-heading">
+                          <h3>{wine.name}</h3>
+                          <small>{wine.origin}</small>
+                        </div>
+                        <div class="wine-prices">
+                          {!('bottleOnly' in wine && wine.bottleOnly) && <span><span class="wine-size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14l-2 8a5 5 0 0 1-10 0L5 3Zm7 13v5m-4 0h8" /></svg>{'size' in wine ? wine.size : '150ml'}</span><strong>{wine.glass}</strong></span>}
+                          {'large' in wine && wine.large && <span><span class="wine-size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14l-2 8a5 5 0 0 1-10 0L5 3Zm7 13v5m-4 0h8" /></svg>250ml</span><strong>{wine.large}</strong></span>}
+                          <span class="bottle-price"><span class="wine-size"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6v4l2 3v13H7V9l2-3V2Zm0 4h6m-8 5h10" /></svg>Bottle</span><strong>{wine.bottle}</strong></span>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="menu-panel" id="panel-lunch-specials" role="tabpanel" aria-labelledby="tab-lunch-specials" data-menu-panel="lunch-specials" hidden>
+        <div class="lunch-list">
+          {lunchItems.map((item) => (
+            <article class="menu-item">
+              <div class="item-heading">
+                <h3>
+                  {item.name}
+                  {item.tags?.map((tag) => <span class="tag"> {tag}</span>)}
+                </h3>
+                <strong>{item.price}</strong>
+              </div>
+              <p>{item.note}</p>
+            </article>
+          ))}
+        </div>
+        <p class="allergen-note">Our menu contains allergens & is prepared in a kitchen that handles nuts, shellfish, gluten & eggs. Whilst all reasonable efforts are taken to accommodate guest dietary needs, we cannot guarantee that our food will be allergen free.</p>
+        <p class="holiday-note">* Not available on public holidays</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-menu]').forEach((menu) => {
+    const tabs = Array.from(menu.querySelectorAll<HTMLButtonElement>('[data-menu-tab]'));
+    const panels = Array.from(menu.querySelectorAll<HTMLElement>('[data-menu-panel]'));
+
+    function selectTab(tab: HTMLButtonElement) {
+      const selectedId = tab.dataset.menuTab;
+
+      tabs.forEach((item) => {
+        const isSelected = item === tab;
+        item.classList.toggle('active', isSelected);
+        item.setAttribute('aria-selected', String(isSelected));
+        item.tabIndex = isSelected ? 0 : -1;
+      });
+
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.menuPanel !== selectedId;
+      });
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => selectTab(tab));
+      tab.addEventListener('keydown', (event) => {
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+        event.preventDefault();
+        const direction = event.key === 'ArrowRight' ? 1 : -1;
+        const nextTab = tabs[(index + direction + tabs.length) % tabs.length];
+        selectTab(nextTab);
+        nextTab.focus();
+      });
+    });
+
+    function selectTabFromHash() {
+      const matchingTab = tabs.find((tab) => `#${tab.id}` === window.location.hash);
+      if (matchingTab) selectTab(matchingTab);
+    }
+
+    window.addEventListener('hashchange', selectTabFromHash);
+    selectTabFromHash();
+  });
+</script>
+
+<style>
+  .menus {
+    width: 100%;
+    padding: 120px 0 120px;
+    background: #F6F1EB;
+  }
+
+  .menus-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .menu-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+  }
+
+  .menu-tab {
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 0;
+    background: transparent;
+    color: #111;
+    font: 500 16px/20px 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+
+  .menu-tab + .menu-tab {
+    border-left: 1px solid rgba(0, 0, 0, 0.12);
+  }
+
+  .menu-tab:hover,
+  .menu-tab.active {
+    background: #E2CEC4;
+  }
+
+  .menu-tab:focus-visible {
+    outline: 2px solid #82321C;
+    outline-offset: 2px;
+  }
+
+  .tab-icon {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    place-items: center;
+    border-radius: 50%;
+    background: #8B351D;
+    color: #F6F1EB;
+  }
+
+  .tab-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.15;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .menu-panels {
+    padding-top: 48px;
+  }
+
+  .menu-panel[hidden] {
+    display: none;
+  }
+
+  .food-columns,
+  .drink-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+  }
+
+  .food-column,
+  .drink-column {
+    min-width: 0;
+  }
+
+  .menu-section + .menu-section,
+  .drink-section + .drink-section {
+    margin-top: 36px;
+  }
+
+  .section-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding-bottom: 32px;
+    border-bottom: 1.5px solid rgba(0, 0, 0, 0.2);
+  }
+
+  .section-heading h2 {
+    margin: 0;
+    color: #00323D;
+    font-family: 'Inlander', Georgia, serif;
+    font-size: 40px;
+    font-weight: 400;
+    line-height: 1.15;
+    text-transform: uppercase;
+  }
+
+  .section-heading > span {
+    flex-shrink: 0;
+    color: #4D4D4D;
+    font: 600 20px 'Poppins', sans-serif;
+  }
+
+  .menu-item {
+    padding: 32px 0 32px;
+    border-bottom: 1.5px solid rgba(0, 0, 0, 0.2);
+    color: #4D4D4D;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .item-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .item-heading h3,
+  .item-heading strong {
+    margin: 0;
+    color: #4D4D4D;
+    font: 600 20px 'Poppins', sans-serif;
+  }
+
+  .item-heading h3 {
+    min-width: 0;
+  }
+
+  .item-heading strong {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+
+  .tag {
+    color: #C99F8F;
+    font-weight: 600;
+  }
+
+  .menu-item p {
+    margin: 8px 0 0;
+    color: #4D4D4D;
+    font: 400 16px 'Poppins', sans-serif;
+  }
+
+  .menu-item small {
+    display: block;
+    margin-top: 8px;
+    color: #4D4D4D;
+    font: 400 10px/16px 'Poppins', sans-serif;
+  }
+
+  .wine-item {
+    padding: 32px 0 32px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+    color: #4D4D4D;
+    font-family: 'Poppins', sans-serif;
+  }
+
+  .wine-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
+  .wine-heading h3 {
+    margin: 0;
+    color: #4D4D4D;
+    font: 500 20px 'Poppins', sans-serif;
+  }
+
+  .wine-heading small {
+    color: #777;
+    font: 400 14px 'Poppins', sans-serif;
+    text-align: right;
+  }
+
+  .wine-prices {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    font: 600 18px 'Poppins', sans-serif;
+  }
+
+  .wine-prices > span {
+    display: flex;
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  .wine-prices > span + span {
+    padding-left: 10px;
+    margin-left: 10px;
+    border-left: 1px solid rgba(0, 0, 0, 0.15);
+  }
+
+  .wine-prices strong {
+    font-weight: 500;
+  }
+
+  .wine-size {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #4D4D4D;
+  }
+
+  .wine-size svg {
+    width: 12px;
+    height: 12px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .lunch-list {
+    width: 100%;
+  }
+
+  .lunch-list .menu-item {
+    padding: 32px 0 32px;
+  }
+
+  .allergen-note {
+    max-width: 600px;
+    margin: 24px 0 0;
+    color: #666;
+    font: 400 12px/16px 'Poppins', sans-serif;
+  }
+
+  .holiday-note {
+    margin: 26px 0 0;
+    color: #C99F8F;
+    font: 500 16px 'Poppins', sans-serif;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 960px) {
+    .menus {
+      padding: 56px 0 70px;
+    }
+
+    .food-columns,
+    .drink-columns {
+      gap: 28px;
+    }
+
+    .section-heading h2 {
+      font-size: 26px;
+    }
+
+    .wine-heading {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .wine-heading small {
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .menus {
+      padding: 28px 0 48px;
+    }
+
+    .menus-container {
+      width: calc(100% - 40px);
+    }
+
+    .menu-tabs {
+      grid-template-columns: 1fr;
+      gap: 4px;
+      padding-bottom: 12px;
+    }
+
+    .menu-tab {
+      min-height: 46px;
+      justify-content: flex-start;
+      padding: 6px 12px;
+      font-size: 13px;
+    }
+
+    .menu-tab + .menu-tab {
+      border-left: 0;
+    }
+
+    .tab-icon {
+      width: 28px;
+      height: 28px;
+    }
+
+    .tab-icon svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .menu-panels {
+      padding-top: 26px;
+    }
+
+    .food-columns,
+    .drink-columns {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .menu-section + .menu-section,
+    .drink-section + .drink-section {
+      margin-top: 30px;
+    }
+
+    .section-heading h2 {
+      font-size: 24px;
+    }
+
+    .item-heading {
+      gap: 10px;
+    }
+
+    .item-heading h3,
+    .item-heading strong {
+      font-size: 13px;
+      line-height: 20px;
+    }
+
+    .menu-item p {
+      font-size: 12px;
+      line-height: 19px;
+    }
+
+    .wine-heading {
+      align-items: baseline;
+      flex-direction: row;
+    }
+
+    .wine-heading small {
+      text-align: right;
+    }
+
+    .wine-prices {
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+  }
+</style>

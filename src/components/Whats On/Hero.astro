@@ -1,0 +1,135 @@
+<section class="whats-on-hero" aria-labelledby="whats-on-title">
+  <div class="whats-on-container">
+    <div class="whats-on-content">
+      <h1 id="whats-on-title">What's On</h1>
+
+      <div class="hero-features" aria-label="What's on at Maryland Tavern">
+        <span>Weekly Specials</span>
+        <span>Live Music &amp; Sports</span>
+        <span>Special Events</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .whats-on-hero {
+    display: flex;
+    width: 100%;
+    min-height: 800px;
+    box-sizing: border-box;
+    align-items: flex-end;
+    padding: 160px 0;
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+      url('/Whats On/Maryland-Whats-On-Hero-Background-Image.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .whats-on-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .whats-on-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .whats-on-hero h1 {
+    margin: 0;
+    color: #fff;
+    font-family: 'Inlander', Georgia, serif;
+    font-size: 112px;
+    font-weight: 400;
+    line-height: 112px;
+    letter-spacing: -6px;
+    text-transform: capitalize;
+  }
+
+  .hero-features {
+    display: flex;
+    align-items: center;
+    margin-top: 24px;
+  }
+
+  .hero-features span {
+    padding: 0 16px;
+    border-right: 1px solid rgba(242, 242, 242, 0.6);
+    color: #f2f2f2;
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 32px;
+    text-transform: uppercase;
+  }
+
+  .hero-features span:first-child {
+    padding-left: 0;
+  }
+
+  .hero-features span:last-child {
+    border-right: 0;
+  }
+
+  @media (max-width: 1024px) {
+    .whats-on-hero h1 {
+      font-size: 80px;
+      line-height: 85px;
+    }
+
+    .hero-features span {
+      font-size: 15px;
+    }
+  }
+
+  @media (max-width: 959px) {
+    .whats-on-hero h1 {
+      font-size: 56px;
+      line-height: 62px;
+      letter-spacing: -3px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .whats-on-hero {
+      min-height: 500px;
+      padding: 80px 0;
+      background-position: 54% center;
+    }
+
+    .whats-on-container {
+      width: calc(100% - 40px);
+    }
+
+    .hero-features {
+      width: 100%;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-top: 20px;
+    }
+
+    .hero-features span {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 18px 0;
+      border-right: 0;
+      border-bottom: 1px solid rgba(242, 242, 242, 0.6);
+    }
+
+    .hero-features span:last-child {
+      padding-bottom: 0;
+      border-bottom: 0;
+    }
+
+    .whats-on-hero h1 {
+      font-size: 46px;
+      line-height: 50px;
+      letter-spacing: -2px;
+    }
+  }
+</style>

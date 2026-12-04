@@ -1,0 +1,153 @@
+<section class="weekly-specials" aria-labelledby="weekly-specials-title">
+  <div class="weekly-container">
+    <header class="weekly-header">
+      <h2 id="weekly-specials-title">Weekly Specials</h2>
+      <p>Grab your mates and join us for great food, cold drinks and good times. Check out what's on this week and book your next visit.</p>
+    </header>
+
+    <div class="specials-grid">
+      <article class="special-card">
+        <img class="special-image" src="/Whats%20On/Maryland-Whats-On-Grid-1.png" alt="Happy Hour drinks special" loading="lazy" />
+        <h4>Weekly Happy Hour</h4><p class="card-description">Join us for Happy Hour with $6 house beer, wine and spirits weekdays from 3–6pm and Saturdays from 12–4pm. Unwind and enjoy your favourite drinks at Maryland Tavern.</p>
+      </article>
+
+      <article class="special-card">
+        <img class="special-image" src="/Whats%20On/Maryland-Whats-On-Grid-2.png" alt="Monday schnitzel and chips special" loading="lazy" />
+        <h4>Mondays</h4><p class="card-description">Kids eat free every Monday and Tuesday from 5pm with the purchase of a full-priced main meal.</p>
+      </article>
+
+      <article class="special-card">
+        <img class="special-image" src="/Whats%20On/Maryland-Whats-On-Grid-3.png" alt="Tuesday burger and chips special" loading="lazy" />
+        <h4>Tuesdays</h4><p class="card-description">Tuesdays at Maryland Tavern feature $15 schnitzels, $3 parmi upgrades, kids eat free with any full price main from 5pm, weekly chef's specials, and Happy Hour from 3pm.</p>
+      </article>
+
+      <article class="special-card">
+        <img class="special-image" src="/Whats%20On/Maryland-Whats-On-Grid-4.png" alt="Wednesday chef specials" loading="lazy" />
+        <h4>Wednesdays</h4><p class="card-description">Wednesdays at Maryland Tavern feature trivia from 7:30pm, weekly chef's specials, and Happy Hour from 3pm to 6pm for members. Bookings are recommended for trivia night.</p>
+      </article>
+
+      <article class="special-card">
+        <img class="special-image" src="/Whats%20On/Maryland-Whats-On-Grid-5.png" alt="Thursday steak and chips special" loading="lazy" />
+        <h4>Thursdays</h4><p class="card-description">Thursdays at Maryland Tavern feature the Golf Club Raffle with tickets from 6:30pm and draw at 7pm. Joker Poker at 7:30pm, $15 burgers with chips from 5pm.</p>
+      </article>
+
+      <article class="special-card">
+        <img class="special-image" src="/Whats%20On/Maryland-Whats-On-Grid-6.png" alt="Sunday roast special" loading="lazy" />
+        <h4>Sundays</h4><p class="card-description">Sundays at Maryland Tavern feature a $22 weekly Sunday roast with all the trimmings, pints for schooner prices from 2pm to 5pm, and Maryland Fletcher Cricket Club raffles.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .weekly-specials {
+    width: 100%;
+    padding: 120px 0 80px;
+    background: #f6f1eb;
+  }
+
+  .weekly-container {
+    width: calc(100% - 56px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .weekly-header {
+    margin: 0 auto 40px;
+    text-align: center;
+  }
+
+  .weekly-header h2 {
+    margin: 0 0 4px;
+    color: #00323d;
+    font: 400 60px 'Inlander', Georgia, serif;
+    text-transform: uppercase;
+  }
+
+  .weekly-header p {
+    max-width: 520px;
+    margin: 0 auto;
+    color: #555;
+    font: 400 16px 'Poppins', sans-serif;
+  }
+
+  .specials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 38px;
+    row-gap: 28px;
+  }
+
+  .special-card {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .special-image {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+  }
+
+  .special-card h4 {
+    margin: 2px 8px 8px;
+    color: #00323d;
+    font: 400 32px 'Inlander', Georgia, serif;
+    text-transform: uppercase;
+  }
+
+  .card-description {
+    min-height: 54px;
+
+    padding-top: 24px;
+    border-top: 1.5px solid rgba(0, 0, 0, 0.50);
+    color: #555;
+    font: 400 16px 'Poppins', sans-serif;
+  }
+
+  @media (max-width: 960px) {
+    .specials-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 28px;
+      row-gap: 32px;
+    }
+
+    .weekly-header h2 {
+      font-size: 42px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .weekly-specials {
+      padding: 44px 0;
+    }
+
+    .weekly-container {
+      width: calc(100% - 40px);
+    }
+
+    .weekly-header {
+      margin-bottom: 28px;
+    }
+
+    .weekly-header h2 {
+      font-size: 36px;
+    }
+
+    .specials-grid {
+      grid-template-columns: 1fr;
+      gap: 30px;
+    }
+
+    .special-image {
+      margin: 0 auto;
+    }
+
+    .card-description {
+      max-width: 380px;
+      min-height: unset;
+      margin: 0 auto;
+    }
+  }
+</style>

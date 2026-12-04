@@ -1,0 +1,191 @@
+<section class="menu-hero" aria-labelledby="menu-hero-title">
+  <div class="menu-hero-container">
+    <div class="menu-hero-content">
+      <div class="menu-hero-copy">
+        <h1 id="menu-hero-title">Our Menus</h1>
+        <p class="menu-hero-caption">Something for every taste</p>
+        <p class="menu-hero-note">Download our menu for any dietary information</p>
+        <div class="menu-hero-actions">
+          <a href="#tab-foods">Download Food Menu</a>
+          <a href="#tab-drinks">Download Drink Menu</a>
+        </div>
+      </div>
+
+      <div class="bistro-hours">
+        <h2>Bistro Hours</h2>
+        <p><strong>Sunday - Thursday:</strong> 11am - 8.30pm</p>
+        <p><strong>Friday &amp; Saturday:</strong> 11am - 9pm</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .menu-hero {
+    display: flex;
+    width: 100%;
+    height: 800px;
+    box-sizing: border-box;
+    align-items: flex-end;
+    padding: 160px 0;
+    background-image:
+      linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+      url('/Menu/Maryland-Menu-Hero-Background-Image.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+
+  .menu-hero-container {
+    width: calc(100% - 48px);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .menu-hero-content {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 48px;
+  }
+
+  .menu-hero-copy {
+    min-width: 0;
+  }
+
+  .menu-hero h1 {
+    margin: 0;
+    color: #fff;
+    font-family: 'Inlander', Georgia, serif;
+    font-size: 112px;
+    font-weight: 400;
+    line-height: 1;
+    text-transform: capitalize;
+  }
+
+  .menu-hero-caption {
+    margin: 8px 0 36px;
+    color: #fff;
+    font-family: 'Beautifully Delicious Sans', sans-serif;
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  .menu-hero-note {
+    margin: 0 0 16px;
+    color: #fff;
+    font: 400 16px/18px 'Poppins', sans-serif;
+  }
+
+  .menu-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .menu-hero-actions a {
+    display: inline-flex;
+    min-width: 180px;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border: 1px solid #fff;
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(2px);
+    color: #fff;
+    font: 600 16px/24px 'Poppins', sans-serif;
+    letter-spacing: 0.16px;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: background-color 0.2s ease;
+  }
+
+  .menu-hero-actions a:hover,
+  .menu-hero-actions a:focus-visible {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  .bistro-hours {
+    flex: 0 0 auto;
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+  }
+
+  .bistro-hours h2,
+  .bistro-hours p {
+    margin: 0;
+    font-size: 20px;
+    line-height: 32px;
+  }
+
+  .bistro-hours h2,
+  .bistro-hours strong {
+    font-weight: 600;
+  }
+
+  .bistro-hours p {
+    font-weight: 400;
+  }
+
+  @media (max-width: 960px) {
+    .menu-hero {
+      height: 720px;
+      padding: 120px 0;
+    }
+
+    .menu-hero-content {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .menu-hero h1 {
+      font-size: 64px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .menu-hero {
+      height: 600px;
+      padding: 100px 0;
+      background-position: 54% center;
+    }
+
+    .menu-hero-container {
+      width: calc(100% - 40px);
+    }
+
+    .menu-hero-content {
+      gap: 36px;
+    }
+
+    .menu-hero-copy {
+      width: 100%;
+    }
+
+    .menu-hero h1 {
+      font-size: 48px;
+    }
+
+    .menu-hero-caption {
+      margin-bottom: 28px;
+      font-size: 19px;
+    }
+
+    .menu-hero-actions {
+      width: 100%;
+      flex-direction: column;
+    }
+
+    .menu-hero-actions a {
+      box-sizing: border-box;
+      width: 100%;
+      align-self: stretch;
+    }
+  }
+</style>
